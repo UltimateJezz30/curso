@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ArquiNews</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🧱</span>
+      <span>ArquiNews</span>
+    </div>
+    <div class="actions">
+      <button id="btnRefresh">🔄 Actualizar</button>
+      <button id="btnToggleList">🗂️ Vista lista</button>
+    </div>
+  </header>
+
+  <nav class="filters">
+    <button class="chip active" data-cat="Todos">Todos</button>
+    <button class="chip" data-cat="Arquitectura">Arquitectura</button>
+    <button class="chip" data-cat="Interiorismo">Interiorismo</button>
+    <button class="chip" data-cat="Paisajismo">Paisajismo</button>
+    <button class="chip" data-cat="Arquitectura Comercial">Arquitectura Comercial</button>
+    <button class="chip" data-cat="Mobiliario">Mobiliario</button>
+    <button class="chip" data-cat="Proyectos Arquitectónicos">Proyectos Arquitectónicos</button>
+    <button class="chip" data-cat="Arquitectura Modular">Arquitectura Modular</button>
+  </nav>
+
+  <main class="layout">
+    <!-- Lista lateral de titulares -->
+    <aside id="sidebar" class="sidebar hidden">
+      <h3>Titulares</h3>
+      <ul id="headlines"></ul>
+    </aside>
+
+    <!-- Sección principal con tarjetas -->
+    <section id="cards" class="cards"></section>
+  </main>
+
+  <footer class="foot">
+    <small id="updated">—</small>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script>
+    // Mensaje de carga inicial
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.getElementById('cards');
+      if (cards && cards.innerHTML.trim() === '') {
+        cards.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--muted);">
+            <p style="font-size: 1.2rem;">Inicializando ArquiNews...</p>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
+

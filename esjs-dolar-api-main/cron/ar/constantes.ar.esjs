@@ -1,0 +1,154 @@
+exportar const casas = [
+  {
+    identificador: 'oficial',
+    nombre: 'Oficial',
+    permiteCompra: verdadero,
+  },
+  {
+    identificador: 'blue',
+    nombre: 'Blue',
+    permiteCompra: verdadero,
+  },
+  {
+    identificador: 'bolsa',
+    nombre: 'Bolsa',
+    permiteCompra: verdadero,
+  },
+  {
+    identificador: 'contadoconliqui',
+    nombre: 'Contado con liquidación',
+    permiteCompra: verdadero,
+  },
+  {
+    identificador: 'mayorista',
+    nombre: 'Mayorista',
+    permiteCompra: verdadero,
+  },
+  {
+    identificador: 'cripto',
+    nombre: 'Cripto',
+    permiteCompra: verdadero,
+  },
+  {
+    identificador: 'tarjeta',
+    nombre: 'Tarjeta',
+    permiteCompra: verdadero,
+    calculado: verdadero,
+  },
+]
+
+exportar const monedas = [
+  {
+    codigo: 'ARS',
+    nombre: 'Peso Argentino',
+    simbolo: '$',
+  },
+  {
+    codigo: 'USD',
+    nombre: 'Dólar',
+    simbolo: '$',
+  },
+  {
+    codigo: 'EUR',
+    nombre: 'Euro',
+    simbolo: '€',
+  },
+  {
+    codigo: 'BRL',
+    nombre: 'Real Brasileño',
+    simbolo: 'R$',
+  },
+  {
+    codigo: 'CLP',
+    nombre: 'Peso Chileno',
+    simbolo: '$',
+  },
+  {
+    codigo: 'UYU',
+    nombre: 'Peso Uruguayo',
+    simbolo: '$',
+  },
+]
+
+exportar const monedaPorDefecto = 'ARS'
+
+exportar const monedasSoportadas = ['USD', 'EUR', 'BRL', 'CLP', 'UYU']
+
+exportar const dolarHoy = {
+  baseUrl: 'https://dolarhoy.com/',
+  dolares: {
+    oficial: {
+      href: '/cotizaciondolaroficial',
+      extractor: 'cabecera',
+    },
+    blue: {
+      href: '/cotizaciondolarblue',
+      extractor: 'cabecera',
+    },
+    bolsa: {
+      href: '/cotizaciondolarbolsa',
+      extractor: 'cabecera',
+    },
+    contadoconliqui: {
+      href: '/cotizaciondolarcontadoconliqui',
+      extractor: 'cabecera',
+    },
+    mayorista: {
+      href: '/cotizaciondolarmayorista',
+      extractor: 'pie',
+    },
+    cripto: {
+      href: '/seccion/bitcoins',
+      extractor: 'cabecera',
+    },
+  },
+  cotizaciones: {
+    USD: {
+      href: '/cotizaciondolaroficial',
+      extractor: 'cabecera',
+    },
+    EUR: {
+      href: '/cotizacion-euro',
+      extractor: 'pie',
+    },
+    BRL: {
+      href: '/cotizacion-real-brasileno',
+      extractor: 'pie',
+    },
+    CLP: {
+      href: '/cotizacion-peso-chileno',
+      extractor: 'pie',
+    },
+    UYU: {
+      href: '/cotizacion-peso-uruguayo',
+      extractor: 'pie',
+    },
+  },
+}
+
+exportar const ambito = {
+  baseUrl: 'https://www.ambito.com/contenidos/dolar.html',
+  dolares: {
+    oficial: {
+      url: 'https://mercados.ambito.com//dolar/oficial/variacion',
+    },
+    blue: {
+      url: 'https://mercados.ambito.com//dolar/informal/variacion',
+    },
+    bolsa: {
+      url: 'https://mercados.ambito.com//dolarrava/mep/variacion',
+    },
+    contadoconliqui: {
+      url: 'https://mercados.ambito.com//dolarrava/cl/variacion',
+    },
+    mayorista: {
+      url: 'https://mercados.ambito.com//dolar/mayorista/variacion',
+    },
+    tarjeta: {
+      url: 'https://mercados.ambito.com//dolarturista/variacion',
+    },
+    cripto: {
+      url: 'https://mercados.ambito.com//dolarcripto/variacion',
+    },
+  },
+}

@@ -1,0 +1,7 @@
+importar './generar.ar.esjs'
+importar './generar.cl.esjs'
+importar './generar.ve.esjs'
+importar './generar.uy.esjs'
+importar './generar.mx.esjs'
+importar './generar.bo.esjs'
+importar './generar.br.esjs'

@@ -1,0 +1,37 @@
+"use strict";
+
+module.exports = {
+    env: {
+        browser: true,
+        es6: true,
+        node: true
+    },
+    extends: [
+        "airbnb-base"
+    ],
+    globals: {
+        Atomics: "readonly",
+        SharedArrayBuffer: "readonly"
+    },
+    ignorePatterns: [
+        "/dist/",
+        "/examples/",
+        "/documentation/",
+        "/node_modules/",
+        "/out/",
+        "/src/shell-post.js",
+        "/src/shell-pre.js",
+        "/test/",
+        "!/.eslintrc.js"
+    ],
+    parserOptions: {
+        ecmaVersion: 5,
+        sourceType: "script"
+    },
+    rules: {
+        // reason - sqlite exposes functions with underscore-naming-convention
+        camelcase: "off",
+        // reason - They make it easier to add new elements to arrays
+        // and parameters to functions, and make commit diffs clearer
+        "comma-dangle": "off",
+        // reason - string-notation needed to prevent closur

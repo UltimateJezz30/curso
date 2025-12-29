@@ -1,0 +1,43 @@
+slice(1);
+                if (inner.includes('[')) {
+                    prev.posix = true;
+                    if (inner.includes(':')) {
+                        var idx = prev.value.lastIndexOf('[');
+                        var pre = prev.value.slice(0, idx);
+                        var rest_1 = prev.value.slice(idx + 2);
+                        var posix = POSIX_REGEX_SOURCE[rest_1];
+                        if (posix) {
+                            prev.value = pre + posix;
+                            state.backtrack = true;
+                            advance();
+                            if (!bos.output && tokens.indexOf(prev) === 1) {
+                                bos.output = ONE_CHAR;
+                            }
+                            continue;
+                        }
+                    }
+                }
+            }
+            if ((value === '[' && peek() !== ':') || (value === '-' && peek() === ']')) {
+                value = "\\" + value;
+            }
+            if (value === ']' && (prev.value === '[' || prev.value === '[^')) {
+                value = "\\" + value;
+            }
+            if (opts.posix === true && value === '!' && prev.value === '[') {
+                value = '^';
+            }
+            prev.value += value;
+            append({ value: value });
+            continue;
+        }
+        /**
+         * If we're inside a quoted string, continue
+         * until we reach the closing double quote.
+         */
+        if (state.quotes === 1 && value !== '"') {
+            value = utils.escapeRegex(value);
+            prev.value += value;
+            append({ value: value });
+            continue;
+        }

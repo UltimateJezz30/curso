@@ -1,0 +1,12 @@
+te that while the channel is created immediately, any local write to that channel will be
+     * buffered locally until the remote party accepts the channel.
+     */
+    createChannel(options?: ChannelOptions): Channel;
+    /**
+     * Accepts a channel with a specific ID.
+     * @param id The id of the channel to accept.
+     * @param options A set of options that describe local treatment of this channel.
+     * @description This method can be used to accept anonymous channels created with <see cref="CreateChannel"/>.
+     * Unlike <see cref="AcceptChannelAsync(string, ChannelOptions, CancellationToken)"/> which will await
+     * for a channel offer if a matching one has not been made yet, this method only accepts an offer
+     * for a channel th

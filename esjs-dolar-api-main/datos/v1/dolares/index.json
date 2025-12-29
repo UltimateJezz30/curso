@@ -1,0 +1,58 @@
+[
+  {
+    "moneda": "USD",
+    "casa": "oficial",
+    "nombre": "Oficial",
+    "compra": 1046.25,
+    "venta": 1086.25,
+    "fechaActualizacion": "2025-03-12T15:05:00.000Z"
+  },
+  {
+    "moneda": "USD",
+    "casa": "blue",
+    "nombre": "Blue",
+    "compra": 1210,
+    "venta": 1230,
+    "fechaActualizacion": "2025-03-12T20:55:00.000Z"
+  },
+  {
+    "moneda": "USD",
+    "casa": "bolsa",
+    "nombre": "Bolsa",
+    "compra": 1228.8,
+    "venta": 1232.3,
+    "fechaActualizacion": "2025-03-12T20:55:00.000Z"
+  },
+  {
+    "moneda": "USD",
+    "casa": "contadoconliqui",
+    "nombre": "Contado con liquidación",
+    "compra": 1224.4,
+    "venta": 1230,
+    "fechaActualizacion": "2025-03-12T20:55:00.000Z"
+  },
+  {
+    "moneda": "USD",
+    "casa": "mayorista",
+    "nombre": "Mayorista",
+    "compra": 1063.75,
+    "venta": 1066.75,
+    "fechaActualizacion": "2025-02-12T15:39:00.000Z"
+  },
+  {
+    "moneda": "USD",
+    "casa": "cripto",
+    "nombre": "Cripto",
+    "compra": 1240,
+    "venta": 1242.98,
+    "fechaActualizacion": "2025-03-12T20:55:00.000Z"
+  },
+  {
+    "moneda": "USD",
+    "casa": "tarjeta",
+    "nombre": "Tarjeta",
+    "compra": 1360.13,
+    "venta": 1412.13,
+    "fechaActualizacion": "2025-03-12T15:05:00.000Z"
+  }
+]

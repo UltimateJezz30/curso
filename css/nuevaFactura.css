@@ -1,0 +1,282 @@
+.main-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.factura-form {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    width: 126%;
+    margin: -50px auto 0 -190px;
+}
+.form-group {
+    margin-bottom: 10px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: bold;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    resize: vertical;
+}
+.form-group-inline {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.form-group-inline label {
+    display: inline-block;
+    margin-bottom: 0;
+    min-width: 150px;
+    flex-shrink: 0;
+}
+.form-group-inline select {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    max-width: 300px;
+}
+.form-group input[readonly] {
+    background-color: #f9f9f9;
+    cursor: not-allowed;
+}
+.content-header {
+    margin-bottom: 20px;
+}
+.mensaje {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+.mensaje.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+.mensaje.error {
+    background-color: #f2dede;
+    color: #a94442;
+    border: 1px solid #ebccd1;
+}
+.mensaje-exito {
+    width: 100%;
+    max-width: 800px;
+    margin: 0;
+    padding: 20px 0;
+    position: relative;
+    z-index: 10;
+}
+.success-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border: 3px solid #28a745;
+    border-radius: 12px;
+    padding: 50px 40px;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    width: 85%;
+    margin: -50px auto 0 -80px;
+    animation: fadeInScale 0.5s ease-out;
+}
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.success-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+.success-box p {
+    margin: 0;
+    color: #155724;
+    font-size: 2.5em;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    letter-spacing: 1px;
+}
+.success-box .btn-ver-factura {
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 30px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+.success-box .btn-ver-factura:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+.success-box .btn-ver-factura i {
+    font-size: 1.3em;
+}
+.cliente-info, .servicio-info {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+.cliente-info {
+    border-left: 4px solid #4caf50;
+}
+.servicio-info {
+    border-left: 4px solid #2196F3;
+}
+.cliente-info h4, .servicio-info h4 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+.cliente-info p, .servicio-info p {
+    margin: 5px 0;
+}
+.servicio-info strong {
+    color: #2196F3;
+}
+.materiales-container {
+    margin-bottom: 15px;
+}
+.material-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.material-item .form-group {
+    margin: 0;
+    flex: 1;
+}
+.btn-eliminar {
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px;
+    cursor: pointer;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-agregar {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+.resumen-costos {
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+.costo-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.costo-item.total {
+    border-top: 2px solid #ddd;
+    padding-top: 10px;
+    font-weight: bold;
+}
+.mano-obra-container {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+#descripcion {
+    width: 100%;
+    min-height: 100px;
+    margin-bottom: 15px;
+}
+.container {
+    background: #fff;
+    padding: 15px;
+    border-radius: 4px;
+    position: relative;
+}
+.btn-ver-factura {
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-ver-factura:hover {
+    background: #218838;
+}
+.botones-container {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+.text-center {
+    text-align: center;
+    padding: 15px;
+    font-size: 16px;
+    color: #666;
+}
+.btn-generar {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.btn-generar:hover {
+    background: #218838;
+}
+.btn-generar i {
+    margin-right: 5px;
+}

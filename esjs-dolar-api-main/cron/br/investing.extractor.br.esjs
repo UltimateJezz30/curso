@@ -1,0 +1,127 @@
+importar axios desde 'axios'
+importar cheerio desde 'cheerio'
+importar { monedas } desde '@/br/constantes.br.esjs'
+importar tryToCatch desde 'try-to-catch'
+importar { grupo, logError } desde '@/log.esjs'
+
+exportar porDefecto asincrono funcion () {
+  const cotizaciones = []
+
+  para (const moneda de monedas.filter((moneda) => moneda.codigo !== 'BRL')) {
+    const log = grupo({
+      cron: 'cron.br.esjs',
+      extractor: 'investing.extractor.br.esjs',
+      moneda: moneda.codigo,
+    })
+
+    si (moneda.codigo === 'USD') {
+      const [error, cotizacion] = esperar tryToCatch(extraerUsdBrl)
+
+      si (error) {
+        logError(log, error, {
+          response: error.response.data,
+        })
+      } sino {
+        cotizaciones.agregar(cotizacion)
+      }
+    } sino {
+      const [error, cotizacion] = esperar tryToCatch(extraerCotizacion, moneda)
+
+      si (error) {
+        logError(log, error, {
+          response: error.response.data,
+        })
+      } sino {
+        cotizaciones.agregar(cotizacion)
+      }
+    }
+  }
+
+  retornar cotizaciones
+}
+
+funcion obtenerRespuesta(moneda) {
+  const monedaEnMinusculas = moneda.codigo.aMinusculas()
+  const url = `https://es.investing.com/currencies/${monedaEnMinusculas}-brl`
+
+  retornar axios.get(url)
+}
+
+asincrono funcion extraerCotizacion(moneda) {
+  const response = esperar obtenerRespuesta(moneda)
+
+  const $ = cheerio.load(response.data)
+
+  const cotizacion = {
+    moeda: moneda.codigo.aMayusculas(),
+    nome: moneda.nombre,
+    compra: interpretarValorMonetario($('dd[data-test=bid]').text()),
+    venda: interpretarValorMonetario($('dd[data-test=ask]').text()),
+    fechoAnterior: interpretarValorMonetario(
+      $('dd[data-test=prevClose]').text(),
+    ),
+    dataAtualizacao: interpretarFecha(
+      $('time[data-test=trading-time-label]').attr('datetime'),
+    ),
+  }
+
+  retornar cotizacion
+}
+
+funcion interpretarValorMonetario(valor) {
+  retornar Numero.interpretarDecimal(valor.reemplazar(',', '.'));
+}
+
+funcion interpretarFecha(fecha) {
+  intentar {
+    retornar crear Fecha(fecha).aCadenaISO();
+  } capturar (error) {
+    retornar fecha
+  }
+}
+
+asincrono funcion extraerUsdBrl() {
+  const response = esperar axios.post(
+    'https://api.firecrawl.dev/v1/scrape',
+    {
+      url: 'https://es.investing.com/currencies/usd-brl',
+      formats: ['extract'],
+      extract: {
+        prompt: 'Extract the `compra` and `venta` values',
+      },
+      formats: ['extract'],
+      extract: {
+        schema: {
+          type: 'object',
+          properties: {
+            compra: {
+              type: 'number',
+            },
+            venta: {
+              type: 'number',
+            },
+            ultimoCierre: {
+              type: 'number',
+            },
+          },
+          required: ['compra', 'venta', 'ultimoCierre'],
+        },
+      },
+    },
+    {
+      headers: {
+        Authorization: `Bearer ${import.meta.env.VITE_FIREWCRAWL_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+    },
+  )
+
+  retornar {
+    moeda: 'USD',
+    nome: 'Dólar',
+    compra: response.data.data.extract.compra,
+    venda: response.data.data.extract.venta,
+    fechoAnterior: response.data.data.extract.ultimoCierre,
+    dataAtualizacao: crear Fecha().aCadenaISO(),
+  };
+}

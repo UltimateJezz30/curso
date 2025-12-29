@@ -1,0 +1,65 @@
+[
+  {
+    "exchange": "belo",
+    "moneda": "BRL",
+    "monedaBase": "ARS",
+    "compra": 0.004467839120371272,
+    "venta": 0.00486260162601626
+  },
+  {
+    "exchange": "fiwind",
+    "moneda": "BRL",
+    "monedaBase": "ARS",
+    "compra": 0.004568036509355731,
+    "venta": 0.004866794567325708
+  },
+  {
+    "exchange": "cocos",
+    "moneda": "BRL",
+    "monedaBase": "ARS",
+    "compra": 0.004611238614991949,
+    "venta": null
+  },
+  {
+    "exchange": "dolarapp",
+    "moneda": "BRL",
+    "monedaBase": "ARS",
+    "compra": 0.0046687374262481245,
+    "venta": null
+  },
+  {
+    "exchange": "satoshitango",
+    "moneda": "BRL",
+    "monedaBase": "ARS",
+    "compra": 0.004524682141079589,
+    "venta": null
+  },
+  {
+    "exchange": "prex",
+    "moneda": "BRL",
+    "monedaBase": "ARS",
+    "compra": 0.004457507914305301,
+    "venta": null
+  },
+  {
+    "exchange": "lemon",
+    "moneda": "BRL",
+    "monedaBase": "ARS",
+    "compra": 0.004551247041689423,
+    "venta": null
+  },
+  {
+    "exchange": "plus",
+    "moneda": "BRL",
+    "monedaBase": "ARS",
+    "compra": 0.004584842510659759,
+    "venta": null
+  },
+  {
+    "exchange": "astropay",
+    "moneda": "BRL",
+    "monedaBase": "ARS",
+    "compra": 0.004667363344763602,
+    "venta": null
+  }
+]

@@ -1,0 +1,40 @@
+importar { interpretarDecimalConComa } desde '@/utils/numeros.esjs'
+importar { obtenerFechaActualizacion } desde './fechaActualizacion.esjs'
+
+funcion obtenerValores($, href) {
+  retornar $(`.cotizaciones_more a[href=${href}]`)
+}
+
+exportar funcion obtenerValorCompra($, href) {
+  const valores = obtenerValores($, href)
+
+  si (!valores) {
+    retornar nulo
+  }
+
+  const valor = valores.buscar(`.compra`).html()
+
+  si (!valor) {
+    retornar nulo
+  }
+
+  retornar interpretarDecimalConComa(valor)
+}
+
+exportar funcion obtenerValorVenta($, href) {
+  const valores = obtenerValores($, href)
+
+  si (!valores) {
+    retornar nulo
+  }
+
+  const valor = valores.buscar(`.venta`).html()
+
+  si (!valor) {
+    retornar nulo
+  }
+
+  retornar interpretarDecimalConComa(valor)
+}
+
+exportar { obtenerFechaActualizacion }

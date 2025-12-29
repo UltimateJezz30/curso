@@ -1,0 +1,13 @@
+importar { extraerInvertirOnline } desde '@/ar/acciones/extraccion/extraerInvertirOnline.esjs'
+importar { leerRuta } desde '@/utils/rutas.esjs'
+importar { unificar } desde '@/utils/unificar.esjs'
+
+exportar asincrono funcion consultarCotizaciones() {
+  const valoresActuales = esperar leerRuta('/cotizaciones')
+
+  const valoresNuevos = esperar extraerInvertirOnline()
+
+  const cotizaciones = esperar unificar(valoresActuales, valoresNuevos, 'moneda')
+
+  retornar cotizaciones
+}

@@ -1,0 +1,41 @@
+(function() {
+  var utils;
+
+  utils = require('./utils');
+
+  exports.app = {
+    chunking_test: function(req, res, _, next_filter) {
+      var write,
+        _this = this;
+      res.setHeader('Content-Type', 'application/javascript; charset=UTF-8');
+      res.writeHead(200);
+      write = function(payload) {
+        try {
+          return res.write(payload + '\n');
+        } catch (x) {
+
+        }
+      };
+      utils.timeout_chain([
+        [
+          0, function() {
+            return write('h');
+          }
+        ], [
+          1, function() {
+            return write(Array(2049).join(' ') + 'h');
+          }
+        ], [
+          5, function() {
+            return write('h');
+          }
+        ], [
+          25, function() {
+            return write('h');
+          }
+        ], [
+          125, function() {
+            return write('h');
+          }
+        ], [
+          625, f

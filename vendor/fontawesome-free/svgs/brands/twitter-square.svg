@@ -1,0 +1,22 @@
+
+The handling for Opcode 2 ("return"), Opcode 3 ("break") and Opcode 6 ("catch") is more
+complicated, as we must obey the specified runtime semantics of generators. The first line in this
+clause gets the current **Protected Region** if found and stores it in the `t` temp variable:
+
+```ts
+if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && ...) ...
+```
+
+The remainder of this statement, as well as the following by several `if` statements test for more
+complex conditions. The first of these is the following:
+
+```ts
+if (!(t = ...) && (op[0] === 6 || op[0] === 2)) {
+    _ = 0;
+    continue;
+}
+```
+
+If we encounter an Opcode 6 ("catch") or Opcode 2 ("return"), and we are not in a protected region,
+then this operation completes the generator by setting the `_` variable to a falsey value. The
+`continue` statement resumes e

@@ -1,0 +1,20 @@
+[
+  {
+    "exchange": "belo",
+    "moneda": "USD",
+    "monedaBase": "BTC",
+    "criptomoneda": "USDT",
+    "criptomonedaBase": null,
+    "compra": 84008.5377,
+    "venta": 82344.9924
+  },
+  {
+    "exchange": "belo",
+    "moneda": "USD",
+    "monedaBase": "BTC",
+    "criptomoneda": "USDC",
+    "criptomonedaBase": null,
+    "compra": 84007.7802,
+    "venta": 82344.2499
+  }
+]

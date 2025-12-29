@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemadesigner version="6.5">
+<source>
+<database charset="utf8" collation="utf8_spanish_ci">pedido</database>
+</source>
+<canvas zoom="100">
+<tables>
+<table name="agenda" view="colnames">
+<left>918</left>
+<top>11</top>
+<width>168</width>
+<height>150</height>
+<sql_create_table>CREATE TABLE `agenda` (
+  `id_agenda` int(11) NOT NULL AUTO_INCREMENT,
+  `documento_identidad` bigint(20) DEFAULT NULL,
+  `fecha_reunion` date NOT NULL,
+  `descripcion` varchar(255) NOT NULL,
+  `estatus` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id_agenda`),
+  KEY `documento_identidad` (`documento_identidad`),
+  CONSTRAINT `agenda_ibfk_1` FOREIGN KEY (`documento_identidad`) REFERENCES `cliente` (`documento_identidad`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci</sql_create_table>
+</table>
+<table name="cliente" view="colnames">
+<left>353</left>
+<top>63</top>
+<width>168</width>
+<height>311</height>
+<sql_create_table>CREATE TABLE `cliente` (
+  `documento_identidad` bigint(20) NOT NULL,
+  `nombre` varchar(50) NOT NULL,
+  `nombre_2` varchar(50) DEFAULT NULL,
+  `apellido` varchar(50) NOT NULL,
+  `apellido_2` varchar(50) DEFAULT NULL,
+  `direccion_completa` varchar(255) DEFAULT NULL,
+  `id_tipo` int(11) DEFAULT NULL,
+  `nacionalidad` varchar(50) DEFAULT NULL,
+  `tipo_cliente` varchar(50) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `estatus_cliente` varchar(50) DEFAULT NULL,
+  `fecha_inicio` date DEFAULT NULL,
+  `fecha_fin` date DEFAULT NULL,
+  `id_detalle` int(11) NOT NULL,
+  PRIMARY KEY (`documento_identidad`),
+  KEY `email` (`email`),
+  KEY `id_tipo` (`id_tipo`),
+  KEY `id_detalle` (`id_detalle`),
+  CONSTRAINT `cliente_ibfk_1` FOREIGN KEY (`email`) REFERENCES `usuario` (`email`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `cliente_ibfk_2` FOREIGN KEY (`id_tipo`) REFERENCES `tipo_documento` (`id_tipo`) ON DELETE SET NULL ON UPDATE CASCADE,
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci</sql_create_table>
+</table>
+<table name="detalle_solicitud" view="colnames">
+<left>1090</left>
+<top>355</top>
+<width>143</width>
+<height>163</height>
+<sql_create_table>CREATE TABLE `rol` (
+  `id_rol` int(11) NOT NULL AUTO_INCREMENT,
+  `descripcion` varchar(25) NOT NULL,
+  PRIMARY KEY (`id_rol`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci</sql_create_table>
+</table>
+<table name="servicios" view="colnames">
+<left>665</left>
+<top>424</top>
+<width>141</width>
+<height>163</height>
+<sql_create_table>CREATE TABLE `servicios` (
+  `id_servicio` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre_servicio` varchar(50) DEFAULT NULL,
+  `descripcion` varchar(255) DEFAULT NULL,
+  `precio` decimal(10,2) DEFAULT NULL,
+  `estatus` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id_servicio`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci</sql_create_table>
+</table>
+<table name="solicitudes" view="colnames">
+<left>1335</left>
+<top>203</top>
+<width>168</width>
+<height>146</height>
+<sql_create_table>CREATE TABLE `solicitudes` (
+  `numero_solicitud` int(11) NOT NULL AUTO_INCREMENT,
+  `fecha` date NOT NULL,
+  `documento_identidad` bigint(20) DEFAULT NULL,
+  `estatus` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`numero_solicitud`),
+  KEY `documento_identidad` (`documento_identidad`),
+  CONSTRAINT `solicitudes_ibfk_1` FOREIGN KEY (`documento_identidad`) REFERENCES `cliente` (`documento_identidad`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci</sql_create_table>
+</table>
+<table name="tasa" view="colnames">
+<left>917</left>
+<top>515</top>
+<width>87</width>
+<height>129</height>
+<sql_create_table>CREATE TABLE `tasa` (
+  `id_tasa` int(11) NOT NULL AUTO_INCREMENT,
+  `BCV` decimal(10,2) DEFAULT NULL,
+  `fecha` date NOT NULL,
+  PRIMARY KEY (`id_tasa`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci</sql_create_table>
+</table>
+<table name="tipo_documento" view="colnames">
+<left>588</left>
+<top>202</top>
+<width>161</width>
+<height>112</height>
+<sql_create_table>CREATE TABLE `tipo_documento` (
+  `id_tipo` int(11) NOT NULL AUTO_INCREMENT,
+  `formato_documento` varchar(50) NOT NULL,
+  PRIMARY KEY (`id_tipo`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci</sql_create_table>
+</table>
+<table name="trabajadores" view="colnames">
+<left>21</left>
+<top>132</top>
+<width>123</width>
+<height>197</height>
+<sql_create_table>CREATE TABLE `trabajadores` (
+  `id_trabajador` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) NOT NULL,
+  `nombre_2` varchar(50) DEFAULT NULL,
+  `apellido` varchar(50) NOT NULL,
+  `apellido_2` varchar(50) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `cargo` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id_trabajador`),
+  KEY `email` (`email`),
+  CONSTRAINT `trabajadores_ibfk_1` FOREIGN KEY (`email`) REFERENCES `usuario` (`email`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci</sql_create_table>
+</table>
+<table name="usuario" view="colnames">
+<left>192</left>
+<top>380</top>
+<width>100</width>
+<height>129</height>
+<sql_create_table>CREATE TABLE `usuario` (
+  `email` varchar(100) NOT NULL,
+  `id_rol` int(11) DEFAULT NULL,
+  `password` varchar(100) NOT NULL,
+  PRIMARY KEY (`email`),
+  KEY `id_rol` (`id_rol`),
+  CONSTRAINT `usuario_ibfk_1` FOREIGN KEY (`id_rol`) REFERENCES `rol` (`id_rol`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci</sql_create_table>
+</table>
+</tables>
+</canvas>
+</schemadesigner>

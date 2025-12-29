@@ -1,0 +1,74 @@
+[
+  {
+    "exchange": "belo",
+    "moneda": "ARS",
+    "monedaBase": "USD",
+    "criptomoneda": null,
+    "criptomonedaBase": "USDT",
+    "compra": 1249,
+    "venta": 1230
+  },
+  {
+    "exchange": "belo",
+    "moneda": "ARS",
+    "monedaBase": "USD",
+    "criptomoneda": null,
+    "criptomonedaBase": "USDC",
+    "compra": 1251.1236747,
+    "venta": 1228.2778155
+  },
+  {
+    "exchange": "belo",
+    "moneda": "USD",
+    "monedaBase": "USD",
+    "criptomoneda": "USDC",
+    "criptomonedaBase": "USDT",
+    "compra": 1.0014021131687532,
+    "venta": 0.9983025861128324
+  },
+  {
+    "exchange": "belo",
+    "moneda": "SOL",
+    "monedaBase": "USD",
+    "criptomoneda": null,
+    "criptomonedaBase": "USDT",
+    "compra": 0.008068543894089066,
+    "venta": 0.007908139056717174
+  },
+  {
+    "exchange": "belo",
+    "moneda": "SOL",
+    "monedaBase": "USD",
+    "criptomoneda": null,
+    "criptomonedaBase": "USDC",
+    "compra": 0.008066610845719614,
+    "venta": 0.007905613301668717
+  },
+  {
+    "exchange": "belo",
+    "moneda": "USD",
+    "monedaBase": "USD",
+    "criptomoneda": "USDT",
+    "criptomonedaBase": "USD",
+    "compra": 1,
+    "venta": 1
+  },
+  {
+    "exchange": "belo",
+    "moneda": "USD",
+    "monedaBase": "USD",
+    "criptomoneda": "USD_AR",
+    "criptomonedaBase": "USDT",
+    "compra": 1.033,
+    "venta": 1
+  },
+  {
+    "exchange": "belo",
+    "moneda": "ARS",
+    "monedaBase": "USD",
+    "criptomoneda": null,
+    "criptomonedaBase": "USD_AR",
+    "compra": 1249,
+    "venta": 1190.7066795740561
+  }
+]

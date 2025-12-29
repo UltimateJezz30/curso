@@ -1,0 +1,11 @@
+[
+  {
+    "exchange": "dolarapp",
+    "moneda": "ARS",
+    "monedaBase": "USD",
+    "criptomoneda": null,
+    "criptomonedaBase": "USDC",
+    "compra": 1235.99,
+    "venta": 1221.6303
+  }
+]

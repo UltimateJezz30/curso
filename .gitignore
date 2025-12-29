@@ -1,0 +1,50 @@
+# Archivos de log
+*.log
+actualizacion_tasas.log
+
+# Node modules
+node_modules/
+
+# Archivos de configuración sensibles (NO subir credenciales)
+config_produccion.php
+
+# Cache (opcional, puedes incluirlo si quieres versionar)
+cache/*.json
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Archivos temporales
+*.tmp
+*.bak
+*.zip
+*.tar.gz
+*.rar
+
+# Archivos de backup de base de datos
+*.sql
+*.dump
+
+# Archivos de configuración local
+.env
+.env.local
+
+# Archivos de sesión PHP
+sess_*
+
+# Archivos de error PHP
+error_log
+php_errors.log
+
+# Archivos de configuración del sistema
+.qodo

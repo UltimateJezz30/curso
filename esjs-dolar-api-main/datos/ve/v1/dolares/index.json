@@ -1,0 +1,26 @@
+[
+    {
+        "fuente": "oficial",
+        "nombre": "Oficial",
+        "compra": null,
+        "venta": null,
+        "promedio": 72.19,
+        "fechaActualizacion": "2025-04-05T07:00:02+02:00"
+    },
+    {
+        "fuente": "paralelo",
+        "nombre": "Paralelo",
+        "compra": null,
+        "venta": null,
+        "promedio": 86.628,
+        "fechaActualizacion": "2025-04-05T07:00:02+02:00"
+    },
+    {
+        "fuente": "bitcoin",
+        "nombre": "Bitcoin",
+        "compra": null,
+        "venta": null,
+        "promedio": 87.3499,
+        "fechaActualizacion": "2025-04-05T07:00:02+02:00"
+    }
+]

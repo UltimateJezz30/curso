@@ -1,0 +1,73 @@
+# Configuración para EAC Construcciones - Proyecto Curso
+
+# Forzar HTTPS en producción (descomentar cuando subas a producción)
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# Protección de archivos sensibles
+<FilesMatch "^(config_produccion\.php|\.env|\.git|conexion\.php|\.htaccess|GUIA_PRODUCCION\.md)$">
+    # Compatible con Apache 2.2 y 2.4
+    <IfModule mod_authz_core.c>
+        # Apache 2.4+
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        # Apache 2.2
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Proteger carpeta modelo (si no debe ser accesible directamente)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Proteger carpeta modelo
+    RewriteRule ^modelo/ - [F,L]
+</IfModule>
+
+# Configuración PHP
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value memory_limit 256M
+</IfModule>
+
+# Desactivar listado de directorios
+Options -Indexes
+
+# Establecer inicio.php como página principal por defecto
+DirectoryIndex inicio.php index.php index.html
+
+# Configurar charset UTF-8
+AddDefaultCharset UTF-8
+
+# Protección contra clickjacking
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Comprimir archivos para mejorar rendimiento
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Cache para recursos estáticos
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+

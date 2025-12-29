@@ -1,0 +1,12 @@
+importar { consultarAmbito } desde '@/ar/acciones/consulta/consultarAmbito.esjs'
+importar { escribirRuta } desde '@/utils/rutas.esjs'
+
+exportar asincrono funcion cronAmbito() {
+  var dolares = esperar consultarAmbito()
+
+  escribirRuta(`/ambito/dolares`, dolares)
+
+  dolares.mapear((dolar) => {
+    escribirRuta(`/ambito/dolares/${dolar.casa}`, dolar)
+  })
+}

@@ -1,0 +1,93 @@
+.tasas-container {
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin: 20px 0;
+}
+
+.tasas-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tasas-header h2 {
+    color: #2c3e50;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.tasas-header p {
+    color: #666;
+    font-size: 1.1em;
+}
+
+.tasas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.tasa-card {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #e9ecef;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tasa-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.tasa-card h3 {
+    color: #2c3e50;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.tasa-valor {
+    font-size: 4em;
+    color: #2c3e50;
+    margin: 25px 0;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.simbolo {
+    font-size: 0.6em;
+    margin-right: 5px;
+    color: #666;
+}
+
+.ultima-actualizacion {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 15px;
+}
+
+.fuente-datos {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+#update-time-usd,
+#update-time-eur {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.tasas-info {
+    display: flex;
+    gap: 20px;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.tasas-info strong {
+    color: #2c3e50;
+    font-family: 'Roboto Mono', monospace;
+}

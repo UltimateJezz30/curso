@@ -1,0 +1,23 @@
+(function() {
+  var App, Listener, Server, chunking_test, events, fs, generate_dispatcher, iframe, sockjsVersion, trans_eventsource, trans_htmlfile, trans_jsonp, trans_websocket, trans_xhr, utils, webjs,
+    __hasProp = Object.prototype.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor; child.__super__ = parent.prototype; return child; },
+    __bind = function(fn, me){ return function(){ return fn.apply(me, arguments); }; };
+
+  events = require('events');
+
+  fs = require('fs');
+
+  webjs = require('./webjs');
+
+  utils = require('./utils');
+
+  trans_websocket = require('./trans-websocket');
+
+  trans_jsonp = require('./trans-jsonp');
+
+  trans_xhr = require('./trans-xhr');
+
+  iframe = require('./iframe');
+
+  trans_eventsource = require('./trans-e

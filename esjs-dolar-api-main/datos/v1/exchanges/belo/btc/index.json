@@ -1,0 +1,41 @@
+[
+  {
+    "exchange": "belo",
+    "moneda": "ARS",
+    "monedaBase": "BTC",
+    "compra": 104926663.5873,
+    "venta": 101284340.652
+  },
+  {
+    "exchange": "belo",
+    "moneda": "ETH",
+    "monedaBase": "BTC",
+    "compra": 44.4000444000444,
+    "venta": 43.50171396753032
+  },
+  {
+    "exchange": "belo",
+    "moneda": "USD",
+    "monedaBase": "BTC",
+    "criptomoneda": "USDT",
+    "criptomonedaBase": null,
+    "compra": 84008.5377,
+    "venta": 82344.9924
+  },
+  {
+    "exchange": "belo",
+    "moneda": "USD",
+    "monedaBase": "BTC",
+    "criptomoneda": "USDC",
+    "criptomonedaBase": null,
+    "compra": 84007.7802,
+    "venta": 82344.2499
+  },
+  {
+    "exchange": "belo",
+    "moneda": "SOL",
+    "monedaBase": "BTC",
+    "compra": 671.0297017876902,
+    "venta": 657.6982927467717
+  }
+]

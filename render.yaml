@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: eac-curso-web
+    env: docker
+    plan: free
+    autoDeploy: true
+    dockerfilePath: Dockerfile
+    envVars:
+      - key: PRODUCCION
+        value: "true"
+      - key: DB_HOST
+        value: "your-mysql-host"
+      - key: DB_USER
+        value: "your-mysql-user"
+      - key: DB_PASS
+        value: "your-mysql-password"
+      - key: DB_NAME
+        value: "pedido"
+      - key: TURNSTILE_ENABLED
+        value: "false"
+      - key: GOOGLE_RECAPTCHA_ENABLED
+        value: "false"

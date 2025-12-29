@@ -1,0 +1,39 @@
+tion(exp) {
+        var val = exp.shift();
+        if (LE) exp.reverse();
+        it(toHex(exp), function() {
+          var c = new Int64Class(exp);
+          assert.equal(toHex(c.buffer), toHex(exp));
+          assert.equal(c - 0, val);
+          assert.equal(c.toNumber(), val);
+          assert.equal(c.toString(16), toString16(val));
+        });
+      });
+    });
+
+    describe(int64Name + "(low1)", function() {
+      reduce.call([
+        [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFE], // -2
+        [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFE, 0xFF], // -257
+        [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFE, 0xFF, 0xFF], // -65537
+        [0xFF, 0xFF, 0xFF, 0xFF, 0xFE, 0xFF, 0xFF, 0xFF],
+        [0xFF, 0xFF, 0xFF, 0xFE, 0xFF, 0xFF, 0xFF, 0xFF],
+        [0xFF, 0xFF, 0xFE, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF],
+        [0xFF, 0xFE, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF],
+        [0xFE, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]
+      ], function(val, exp) {
+        if (LE) exp.reverse();
+        it(toHex(exp), function() {
+          var c = new Int64Class(val);
+          assert.equal(toHex(c.buffer), toHex(exp));
+          assert.equal(c - 0, val);
+          assert.equal(c.toNumber(), val);
+        });
+        return (val * 256) + 255;
+      }, -2);
+    });
+
+    describe(int64Name + "(low31)", function() {
+      reduce.call([
+        [0xFF, 0xFF, 0xFF, 0xFF, 0x80, 0, 0, 0],
+        [0xFF, 0xFF, 0xFF, 0x

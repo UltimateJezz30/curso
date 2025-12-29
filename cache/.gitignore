@@ -1,0 +1,4 @@
+# Ignorar todos los archivos de caché excepto este .gitignore
+*
+!.gitignore
+
